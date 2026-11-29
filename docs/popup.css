@@ -260,6 +260,42 @@ body[data-style="glass"][data-glass-background="lagoon"] {
     linear-gradient(160deg, #ccfbf1, #e0f2fe 45%, #d1fae5);
 }
 
+body[data-style="glass"][data-glass-background="rose"] {
+  --bg-outer: #fce7f3;
+  background-image:
+    radial-gradient(120% 90% at 15% 0%, rgba(236, 72, 153, 0.45), transparent 55%),
+    radial-gradient(100% 80% at 90% 10%, rgba(249, 115, 22, 0.4), transparent 55%),
+    radial-gradient(120% 100% at 50% 100%, rgba(168, 85, 247, 0.35), transparent 60%),
+    linear-gradient(160deg, #fce7f3, #ffedd5 45%, #ede9fe);
+}
+
+body[data-style="glass"][data-glass-background="sky"] {
+  --bg-outer: #dbeafe;
+  background-image:
+    radial-gradient(120% 90% at 15% 0%, rgba(14, 165, 233, 0.45), transparent 55%),
+    radial-gradient(100% 80% at 90% 10%, rgba(99, 102, 241, 0.4), transparent 55%),
+    radial-gradient(120% 100% at 50% 100%, rgba(20, 184, 166, 0.35), transparent 60%),
+    linear-gradient(160deg, #dbeafe, #e0f2fe 45%, #ede9fe);
+}
+
+body[data-style="glass"][data-glass-background="lavender"] {
+  --bg-outer: #ede9fe;
+  background-image:
+    radial-gradient(120% 90% at 15% 0%, rgba(168, 85, 247, 0.45), transparent 55%),
+    radial-gradient(100% 80% at 90% 10%, rgba(236, 72, 153, 0.4), transparent 55%),
+    radial-gradient(120% 100% at 50% 100%, rgba(99, 102, 241, 0.35), transparent 60%),
+    linear-gradient(160deg, #ede9fe, #fce7f3 45%, #dbeafe);
+}
+
+body[data-style="glass"][data-glass-background="custom"] {
+  --bg-outer: color-mix(in srgb, var(--glass-custom-c1, #6366f1) 15%, white);
+  background-image:
+    radial-gradient(120% 90% at 15% 0%, color-mix(in srgb, var(--glass-custom-c1, #6366f1) 50%, transparent), transparent 55%),
+    radial-gradient(100% 80% at 90% 10%, color-mix(in srgb, var(--glass-custom-c2, #ec4899) 45%, transparent), transparent 55%),
+    radial-gradient(120% 100% at 50% 100%, color-mix(in srgb, var(--glass-custom-c3, #10b981) 40%, transparent), transparent 60%),
+    linear-gradient(160deg, color-mix(in srgb, var(--glass-custom-c1, #6366f1) 15%, white), color-mix(in srgb, var(--glass-custom-c2, #ec4899) 15%, white) 45%, color-mix(in srgb, var(--glass-custom-c3, #10b981) 15%, white));
+}
+
 /* No backdrop-filter on .app-wrapper: it would reposition the fixed modals inside it. */
 body[data-style="glass"] .list-container,
 body[data-style="glass"] .search-box,
@@ -372,6 +408,86 @@ body[data-style="glass"] .preview-popup-backdrop {
 
 .glass-bg-swatch[data-glass-background="lagoon"] {
   background: linear-gradient(135deg, #14b8a6, #0ea5e9 50%, #10b981);
+}
+
+.glass-bg-swatch[data-glass-background="rose"] {
+  background: linear-gradient(135deg, #ec4899, #f97316 50%, #a855f7);
+}
+
+.glass-bg-swatch[data-glass-background="sky"] {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1 50%, #14b8a6);
+}
+
+.glass-bg-swatch[data-glass-background="lavender"] {
+  background: linear-gradient(135deg, #a855f7, #ec4899 50%, #6366f1);
+}
+
+.glass-bg-swatch-custom {
+  background: conic-gradient(#f43f5e, #f59e0b, #10b981, #0ea5e9, #8b5cf6, #f43f5e);
+}
+
+#glass-background-row {
+  position: relative;
+}
+
+.glass-bg-color-popover {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+}
+
+body[data-style="glass"] .glass-bg-color-popover {
+  background: #ffffff;
+  backdrop-filter: none;
+}
+
+.glass-bg-color-popover .toolbar-color-surface {
+  height: 104px;
+}
+
+/* The popover opens upward past the panel edge, so let it escape the scrollable panel while open. */
+.settings-tab-panel.active.glass-bg-picker-open {
+  overflow-y: visible;
+  position: relative;
+  z-index: 2;
+}
+
+.toolbar-color-slots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.toolbar-color-slots-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.glass-bg-color-slots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.glass-bg-color-slot {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.glass-bg-color-slot:hover {
+  transform: scale(1.15);
+}
+
+.glass-bg-color-slot.active {
+  box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--text-main);
 }
 
 * {
