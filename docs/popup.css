@@ -1786,6 +1786,42 @@ body.dark-theme .changelog-list {
   color: var(--text-muted);
 }
 
+.changelog-section-title {
+  display: inline-flex;
+  align-items: center;
+  margin: 10px 0 6px 32px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.changelog-version-body > ul + .changelog-section-title {
+  margin-top: 6px;
+}
+
+.changelog-section-features {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.changelog-section-fixes {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+body.dark-theme .changelog-section-features {
+  background: rgba(52, 211, 153, 0.18);
+  color: #34d399;
+}
+
+body.dark-theme .changelog-section-fixes {
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+}
+
 .whats-new-modal-card {
   background: var(--settings-shell);
   max-height: calc(100vh - 24px);
@@ -1832,17 +1868,29 @@ body.dark-theme .changelog-list {
 
 .whats-new-list {
   margin: 0;
-  padding: 0 0 0 18px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--text-main);
 }
 
-.whats-new-list li::marker {
+.whats-new-list ul {
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.whats-new-list ul li::marker {
   color: var(--text-muted);
+}
+
+.whats-new-list .changelog-section-title {
+  margin-left: 18px;
+  align-self: flex-start;
 }
 
 .whats-new-full-btn {
