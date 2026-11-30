@@ -222,7 +222,7 @@ body[data-style="glass"] {
   --text-secondary: #475569;
   --text-muted: #7d8aa0;
   --border-color: rgba(255, 255, 255, 0.7);
-  --border-soft: rgba(255, 255, 255, 0.5);
+  --border-soft: rgba(15, 23, 42, 0.12);
   --danger-bg: rgba(254, 242, 242, 0.7);
   --danger-border: rgba(254, 202, 202, 0.8);
   --radius: 16px;
@@ -1010,6 +1010,7 @@ body[data-style="glass"] .btn-ghost:hover {
   border-bottom: 1px solid var(--border-soft);
   border-radius: 0;
   padding: 12px 2px;
+  transition: transform 0.25s ease;
 }
 
 .list-container .template-card:last-child {
@@ -1642,6 +1643,201 @@ body[data-style="navy"] .modal-panel {
   border-radius: 999px;
 }
 
+/* Changelog: About tab button + modal */
+.changelog-open-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-top: 4px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.changelog-open-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.changelog-open-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.changelog-open-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.changelog-open-subtitle {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.changelog-open-chevron {
+  flex: 0 0 auto;
+  color: var(--text-muted);
+}
+
+.changelog-modal-card {
+  background: var(--settings-shell);
+  max-height: calc(100vh - 24px);
+}
+
+.changelog-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  padding: 0;
+}
+
+body.dark-theme .changelog-list {
+  --bg-subtle: #35354a;
+}
+
+.changelog-version {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.changelog-version:last-child {
+  border-bottom: none;
+}
+
+.changelog-version-header {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.changelog-version-header:hover {
+  background: var(--bg-subtle);
+}
+
+.changelog-version-number {
+  flex: 0 0 auto;
+}
+
+.changelog-latest-badge {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.changelog-version-chevron {
+  margin-left: auto;
+  flex: 0 0 auto;
+  display: flex;
+  color: var(--text-muted);
+  transition: transform 0.25s ease;
+}
+
+.changelog-version.open .changelog-version-chevron {
+  transform: rotate(180deg);
+}
+
+.changelog-version-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.changelog-version-body > ul {
+  margin: 0;
+  padding: 0 14px 12px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.changelog-version-body > ul li::marker {
+  color: var(--text-muted);
+}
+
+.whats-new-modal-card {
+  background: var(--settings-shell);
+  max-height: calc(100vh - 24px);
+}
+
+#btn-close-whats-new {
+  margin-left: auto;
+}
+
+.whats-new-body {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.whats-new-version-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.whats-new-version-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.whats-new-list {
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.whats-new-list li::marker {
+  color: var(--text-muted);
+}
+
+.whats-new-full-btn {
+  width: 100%;
+  justify-content: center;
+}
+
 @keyframes tab-slide-in-right {
   from { transform: translateX(14px); opacity: 0; }
   to { transform: translateX(0); opacity: 1; }
@@ -1805,6 +2001,43 @@ body[data-style="navy"] .modal-panel {
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s ease;
+}
+
+.animation-toggle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+/* Animation off: every animation and transition in the popup runs instantly. */
+body.no-animations,
+body.no-animations *,
+body.no-animations *::before,
+body.no-animations *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+
+/* Animation off: the form slide and the modal animations are removed entirely. */
+body.no-animations #view-form,
+body.no-animations .modal-backdrop,
+body.no-animations .modal-backdrop .modal-card,
+body.no-animations .modal-backdrop .image-lightbox {
+  animation: none !important;
+}
+
+/* The Trakteer heart keeps beating even when animations are off. */
+body.no-animations .footer-trakteer-btn svg {
+  animation-duration: 1.6s !important;
+}
+
+body.no-animations .footer-trakteer-btn:hover svg {
+  animation-duration: 0.8s !important;
 }
 
 .settings-toggle:hover {
@@ -2145,16 +2378,21 @@ html:not(.sidebar-view) body.form-open #view-form {
   pointer-events: auto;
 }
 
+/* Modals open from the form (e.g. Discard Changes) live inside .app-wrapper too, so re-enable clicks on them while the form is open. */
+html:not(.sidebar-view) body.form-open .modal-backdrop {
+  pointer-events: auto;
+}
+
 html:not(.sidebar-view) body[data-style="glass"] #view-form {
   backdrop-filter: blur(20px) saturate(140%);
 }
 
-#view-form:not(.hidden) {
+body:not(.no-animations) #view-form:not(.hidden) {
   animation: form-page-slide-in 0.32s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-#view-form.form-exiting {
-  animation: form-page-slide-out 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+body:not(.no-animations) #view-form.form-exiting {
+  animation: form-page-slide-out 0.32s cubic-bezier(0.32, 0.72, 0, 1) forwards;
 }
 
 @keyframes form-page-slide-in {
@@ -2183,6 +2421,20 @@ html:not(.sidebar-view) body.form-open .app-wrapper {
   min-height: 0;
   display: flex;
   flex-direction: column;
+}
+
+/* The container above the footer is what grows and shrinks with the popup
+   while the form is open: the list view fills the grown wrapper and the
+   footer is pushed to the bottom. The form itself still covers the footer. */
+html:not(.sidebar-view) body.form-open #view-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+html:not(.sidebar-view) body.form-open .list-footer {
+  margin-top: auto;
 }
 
 html:not(.sidebar-view) body.form-open #view-form {
@@ -3454,21 +3706,21 @@ html.sidebar-view .editor-expand-btn {
   z-index: 80;
 }
 
-.modal-backdrop:not(.hidden) {
+body:not(.no-animations) .modal-backdrop:not(.hidden) {
   animation: modal-backdrop-in 0.18s ease-out;
 }
 
-.modal-backdrop:not(.hidden) .modal-card,
-.modal-backdrop:not(.hidden) .image-lightbox {
+body:not(.no-animations) .modal-backdrop:not(.hidden) .modal-card,
+body:not(.no-animations) .modal-backdrop:not(.hidden) .image-lightbox {
   animation: modal-card-in 0.22s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.modal-backdrop.modal-closing {
+body:not(.no-animations) .modal-backdrop.modal-closing {
   animation: modal-backdrop-out 0.16s ease-in forwards;
 }
 
-.modal-backdrop.modal-closing .modal-card,
-.modal-backdrop.modal-closing .image-lightbox {
+body:not(.no-animations) .modal-backdrop.modal-closing .modal-card,
+body:not(.no-animations) .modal-backdrop.modal-closing .image-lightbox {
   animation: modal-card-out 0.16s ease-in forwards;
 }
 
