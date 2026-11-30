@@ -4877,6 +4877,17 @@ body.dark-theme .var-live-preview hr {
   display: none !important;
 }
 
+/* File inputs triggered by .click(): keep them rendered but off-screen.
+   Firefox ignores .click() on a display:none file input, so the picker never opens. */
+.file-input-hidden {
+  position: fixed !important;
+  left: -9999px !important;
+  top: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+}
+
 body {
   padding: 12px;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
