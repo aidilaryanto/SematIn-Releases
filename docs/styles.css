@@ -222,6 +222,44 @@ code {
 [data-theme="dark"] .theme-toggle .icon-sun { opacity: 0.25; }
 [data-theme="light"] .theme-toggle .icon-moon, :root:not([data-theme]) .theme-toggle .icon-moon { opacity: 0.25; }
 
+/* Language toggle — compact EN/ID segmented control */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  padding: 2px;
+  flex: none;
+}
+.lang-option {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: 600 11px/1 "Plus Jakarta Sans", system-ui, sans-serif;
+  padding: 6px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.lang-option[aria-pressed="true"] {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Store links row under the install buttons */
+.hero-stores, .final-cta-stores {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-stores a, .final-cta-stores a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.hero-stores a:hover, .final-cta-stores a:hover { text-decoration: underline; }
+
 /* Hero */
 .hero { position: relative; overflow: hidden; padding: 72px 0 64px; }
 .hero-glow {

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SematIn — Simpan sekali, gunakan berkali-kali</title>
-  <meta name="description" content="SematIn adalah ekstensi Chrome untuk menyimpan template teks sekali, lalu mengisinya ke WhatsApp, Threads, Facebook, dan kolom teks apa pun — lengkap dengan variabel, gambar, dan lampiran. Gratis, tanpa akun.">
-  <meta property="og:title" content="SematIn — Simpan sekali, gunakan berkali-kali">
-  <meta property="og:description" content="Ekstensi Chrome untuk template teks yang bisa dipakai berkali-kali. Variabel, gambar, dan sekali klik langsung terisi.">
+  <title>SematIn — Save once, use many times</title>
+  <meta name="description" content="SematIn is a Chrome extension to save a text template once, then fill it into WhatsApp, Threads, Facebook, and any text field — with variables, images, and attachments. Free, no account.">
+  <meta property="og:title" content="SematIn — Save once, use many times">
+  <meta property="og:description" content="A Chrome extension for text templates you can reuse again and again. Variables, images, and one click to fill.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M10 9h12v2H10zM10 14h12v2H10zM10 19h7v2h-7z' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,29 +15,33 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <a class="skip-link" href="#main" data-i18n="skip.link">Skip to content</a>
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="SematIn — kembali ke atas">
+      <a class="brand" href="#top" aria-label="SematIn — back to top" data-i18n-aria="brand.aria">
         <span class="brand-icon" aria-hidden="true">
           <svg width="17" height="18" viewBox="0 0 88 94" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="72" height="72" rx="10"/><path d="M44 2 V38"/><path d="M30 27 L44 45 L58 27"/><path d="M24 55 H64" stroke-width="6" stroke-opacity="0.66"/><path d="M24 68 H50" stroke-width="6" stroke-opacity="0.66"/></svg>
         </span>
         <span class="brand-name">SematIn</span>
         <span class="brand-version">v2.1.1</span>
       </a>
-      <nav class="site-nav" aria-label="Navigasi utama">
-        <a href="#fitur">Fitur</a>
-        <a href="#cara-kerja">Cara Kerja</a>
-        <a href="#faq">FAQ</a>
+      <nav class="site-nav" aria-label="Main navigation" data-i18n-aria="nav.aria">
+        <a href="#fitur" data-i18n="nav.features">Features</a>
+        <a href="#cara-kerja" data-i18n="nav.how">How it works</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Ganti tema gelap atau terang" aria-pressed="false">
+        <div class="lang-toggle" role="group" aria-label="Language" data-i18n-aria="lang.aria">
+          <button type="button" class="lang-option" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-option" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch dark or light theme" aria-pressed="false" data-i18n-aria="theme.aria">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <span class="theme-knob" aria-hidden="true"></span>
         </button>
-        <a class="btn btn-primary btn-sm" href="https://github.com/aidilaryanto/SematIn-Releases/releases/latest" target="_blank" rel="noopener">Pasang di Chrome</a>
+        <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/sematin/pgfnmflipfpjnklkinbfegdafeipcloc" target="_blank" rel="noopener" data-i18n="header.install">Install on Chrome</a>
       </div>
     </div>
   </header>
@@ -48,28 +52,29 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span> v2.1.1 — Baru: tombol Restore massal, perbaikan tombol aksi, &amp; polish rounded</p>
-          <h1 class="hero-title">
-            <span class="reveal-line">Simpan sekali,</span>
-            <span class="reveal-line"><em class="accent-serif">gunakan</em> <span class="gradient-text">berkali-kali.</span></span>
+          <p class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span> <span data-i18n="hero.badge">v2.1.1 — New: bulk Restore button, action button fixes, &amp; rounded polish</span></p>
+          <h1 class="hero-title" data-i18n-html="hero.title">
+            <span class="reveal-line">Save once,</span>
+            <span class="reveal-line"><em class="accent-serif">use</em> <span class="gradient-text">over and over.</span></span>
           </h1>
-          <p class="hero-sub">SematIn adalah ekstensi Chrome untuk menyimpan template teks sekali, lalu mengisinya ke WhatsApp, Threads, Facebook, dan kolom teks apa pun — lengkap dengan variabel, gambar, dan lampiran.</p>
+          <p class="hero-sub" data-i18n="hero.sub">SematIn is a Chrome extension to save a text template once, then fill it into WhatsApp, Threads, Facebook, and any text field — with variables, images, and attachments.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary btn-shimmer" href="https://github.com/aidilaryanto/SematIn-Releases/releases/latest" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-shimmer" href="https://chromewebstore.google.com/detail/sematin/pgfnmflipfpjnklkinbfegdafeipcloc" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Pasang di Chrome — Gratis
+              <span data-i18n="hero.cta.primary">Install on Chrome — Free</span>
             </a>
-            <a class="btn btn-ghost" href="#cara-kerja">Lihat cara kerja</a>
+            <a class="btn btn-ghost" href="#cara-kerja" data-i18n="hero.cta.secondary">See how it works</a>
           </div>
-          <p class="hero-trust">Gratis &nbsp;•&nbsp; Tanpa akun &nbsp;•&nbsp; Data tersimpan lokal di browser</p>
+          <p class="hero-stores" data-i18n-html="hero.stores">Also available on <a href="https://addons.mozilla.org/en-US/firefox/addon/sematin/" target="_blank" rel="noopener">Firefox</a> and <a href="https://microsoftedge.microsoft.com/addons/detail/cmhpdpdamkmaifjdohneppbbhihinfpp" target="_blank" rel="noopener">Edge</a></p>
+          <p class="hero-trust" data-i18n="hero.trust">Free &nbsp;•&nbsp; No account &nbsp;•&nbsp; Data stays local in your browser</p>
         </div>
 
         <div class="hero-visual" aria-label="Preview popup SematIn">
           <div class="preview-frame-wrap" id="preview-frame-wrap">
-            <iframe class="preview-frame" id="preview-frame" src="popup-preview.html" title="Preview popup SematIn — tampilan asli ekstensi" width="470" height="445" scrolling="no" tabindex="-1"></iframe>
+            <iframe class="preview-frame" id="preview-frame" src="popup-preview.html" title="SematIn popup preview — the real extension look" width="470" height="445" scrolling="no" tabindex="-1" data-i18n-title="hero.preview.title"></iframe>
           </div>
           <div class="mockup-fill" aria-hidden="true">
-            <span class="mockup-fill-label">Template terisi di WhatsApp</span>
+            <span class="mockup-fill-label" data-i18n="mockup.label">Template filled in WhatsApp</span>
             <p class="mockup-fill-text"><span id="mockup-fill-typed"></span><span class="typing-caret">▍</span></p>
           </div>
         </div>
@@ -77,16 +82,16 @@
     </section>
 
     <!-- Marquee -->
-    <section class="marquee" aria-label="Contoh template">
+    <section class="marquee" aria-label="Example templates">
       <div class="marquee-track" id="marquee-track">
-        <span>Surat Lamaran</span><i>•</i>
-        <span>Balasan Chat Pelanggan</span><i>•</i>
-        <span>Caption Instagram</span><i>•</i>
-        <span>Pengumuman Lowongan</span><i>•</i>
-        <span>Follow-up Email</span><i>•</i>
-        <span>Ucapan Terima Kasih</span><i>•</i>
-        <span>Konfirmasi Pesanan</span><i>•</i>
-        <span>Pengingat Pembayaran</span><i>•</i>
+        <span data-i18n="mq.1">Cover Letter</span><i>•</i>
+        <span data-i18n="mq.2">Customer Reply</span><i>•</i>
+        <span data-i18n="mq.3">Instagram Caption</span><i>•</i>
+        <span data-i18n="mq.4">Job Posting</span><i>•</i>
+        <span data-i18n="mq.5">Follow-up Email</span><i>•</i>
+        <span data-i18n="mq.6">Thank You Note</span><i>•</i>
+        <span data-i18n="mq.7">Order Confirmation</span><i>•</i>
+        <span data-i18n="mq.8">Payment Reminder</span><i>•</i>
       </div>
     </section>
 
@@ -94,27 +99,27 @@
     <section class="demo" id="demo">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-kicker">Coba langsung</p>
-          <h2>Isi template tanpa mengetik ulang</h2>
-          <p class="section-sub">Ini simulasi cara kerja SematIn. Isi variabelnya, tekan tombolnya, dan lihat template terisi — persis seperti di ekstensi aslinya.</p>
+          <p class="section-kicker" data-i18n="demo.kicker">Try it now</p>
+          <h2 data-i18n="demo.title">Fill a template without retyping</h2>
+          <p class="section-sub" data-i18n="demo.sub">This is a simulation of how SematIn works. Fill in the variables, press the button, and see the template filled — just like in the real extension.</p>
         </div>
         <div class="demo-grid reveal">
           <form class="demo-form" id="demo-form">
-            <label for="demo-nama">Nama</label>
+            <label for="demo-nama" data-i18n="demo.label.name">Name</label>
             <input type="text" id="demo-nama" value="Aidil" autocomplete="off">
-            <label for="demo-posisi">Posisi yang dilamar</label>
+            <label for="demo-posisi" data-i18n="demo.label.position">Position applied for</label>
             <input type="text" id="demo-posisi" value="Frontliner" autocomplete="off">
-            <label for="demo-tanggal">Tanggal</label>
+            <label for="demo-tanggal" data-i18n="demo.label.date">Date</label>
             <input type="text" id="demo-tanggal" value="24 November 2026" autocomplete="off">
-            <button type="submit" class="btn btn-primary">Isi template →</button>
-            <p class="demo-note">Variabel <code>{{nama}}</code>, <code>{{posisi}}</code>, dan <code>{{tanggal}}</code> diganti otomatis.</p>
+            <button type="submit" class="btn btn-primary" data-i18n="demo.submit">Fill template →</button>
+            <p class="demo-note" data-i18n-html="demo.note">Variables <code>{{nama}}</code>, <code>{{posisi}}</code>, and <code>{{tanggal}}</code> are replaced automatically.</p>
           </form>
           <div class="demo-output">
-            <p class="demo-output-label">Hasil — siap ditempel ke mana saja</p>
+            <p class="demo-output-label" data-i18n="demo.output.label">Result — ready to paste anywhere</p>
             <div class="demo-composer" id="demo-composer" aria-live="polite">
-              <p class="demo-placeholder">Tekan “Isi template” untuk melihat hasilnya di sini.</p>
+              <p class="demo-placeholder" data-i18n="demo.placeholder">Press “Fill template” to see the result here.</p>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="demo-copy" disabled>Salin hasil</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="demo-copy" disabled data-i18n="demo.copy">Copy result</button>
           </div>
         </div>
       </div>
@@ -124,141 +129,141 @@
     <section class="features" id="fitur">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-kicker">Fitur</p>
-          <h2>Semua yang sering kamu ketik, tinggal sekali klik</h2>
-          <p class="section-sub">Bukan sekadar simpan teks. SematIn menangani variabel, gambar, lampiran, dan pengisian di semua situs yang kamu pakai setiap hari.</p>
+          <p class="section-kicker" data-i18n="feat.kicker">Features</p>
+          <h2 data-i18n="feat.title">Everything you type often, one click away</h2>
+          <p class="section-sub" data-i18n="feat.sub">More than just saving text. SematIn handles variables, images, attachments, and filling on every site you use daily.</p>
         </div>
         <div class="bento">
           <article class="bento-card bento-wide spotlight-card reveal">
             <div class="bento-visual bento-visual-image" aria-hidden="true">
               <svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-              <span class="bento-progress"><span class="bento-progress-bar"></span> Mengunggah gambar…</span>
+              <span class="bento-progress"><span class="bento-progress-bar"></span> <span data-i18n="feat.img.uploading">Uploading image…</span></span>
             </div>
-            <h3>Sisip gambar</h3>
-            <p>Gambar diunggah otomatis ke Catbox saat disisipkan — sebagai gambar di dalam teks atau sebagai file lampiran. Foto besar dikompresi dulu (ukuran &amp; kualitas bisa diatur). Bisa banyak file sekaligus, progresnya terlihat langsung di tempatnya. Gambar dari clipboard juga bisa ditempel langsung di editor.</p>
+            <h3 data-i18n="feat.img.title">Insert images</h3>
+            <p data-i18n="feat.img.body">Images upload automatically to Catbox when inserted — as an image inside the text or as a file attachment. Large photos are compressed first (size &amp; quality adjustable). Many files at once, with progress shown right where it happens. Images from the clipboard can be pasted straight into the editor.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
-            <h3>Dukung di Trakteer</h3>
-            <p>Dukung pengembangan SematIn lewat Trakteer — tombol di footer popup membuka form tip langsung di dalam ekstensi, tanpa buka tab baru.</p>
+            <h3 data-i18n="feat.trakteer.title">Support on Trakteer</h3>
+            <p data-i18n="feat.trakteer.body">Support SematIn development through Trakteer — the button in the popup footer opens the tip form right inside the extension, no new tab needed.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg></div>
-            <h3>Bagikan lewat link</h3>
-            <p>Bagikan satu template atau banyak sekaligus lewat link — penerima tinggal impor dari URL, tanpa perlu kirim file.</p>
+            <h3 data-i18n="feat.share.title">Share via link</h3>
+            <p data-i18n="feat.share.body">Share one template or many at once via link — the recipient just imports from the URL, no file needed.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></div>
-            <h3>Bandingkan versi</h3>
-            <p>Pilih dua versi template dari riwayat dan lihat perbedaannya baris per baris — tambahan berwarna hijau, hapusan berwarna merah.</p>
+            <h3 data-i18n="feat.compare.title">Compare versions</h3>
+            <p data-i18n="feat.compare.body">Pick any two versions of a template from its history and see the differences line by line — additions in green, deletions in red.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg></div>
-            <h3>Klik-kanan, langsung terisi</h3>
-            <p>Klik kanan di kolom teks apa pun, pilih template dari menu SematIn, dan teks langsung terisi. Kalau ada variabel, form isian terbuka dulu.</p>
+            <h3 data-i18n="feat.context.title">Right-click, instantly filled</h3>
+            <p data-i18n="feat.context.body">Right-click in any text field, pick a template from the SematIn menu, and the text fills in directly. If it has variables, the fill form opens first.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
-            <h3>Import dari URL</h3>
-            <p>Tempel link file JSON template di dialog Backup — dari GitHub raw, gist, atau Catbox — dan template langsung masuk tanpa perlu mengunduh dulu.</p>
+            <h3 data-i18n="feat.url.title">Import from URL</h3>
+            <p data-i18n="feat.url.body">Paste a link to a template JSON file in the Backup dialog — from GitHub raw, gist, or Catbox — and the template imports without downloading anything first.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></svg></div>
-            <h3>Pustaka gambar</h3>
-            <p>Semua gambar yang pernah diunggah dari template kamu terkumpul di satu tempat. Unggah langsung ke pustaka, lalu pakai ulang sebagai gambar atau file, tanpa upload lagi.</p>
+            <h3 data-i18n="feat.library.title">Image library</h3>
+            <p data-i18n="feat.library.body">Every image ever uploaded from your templates lives in one place. Upload straight to the library, then reuse it as an image or a file, without uploading again.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg></div>
-            <h3>Variabel otomatis</h3>
-            <p><code>{{nama}}</code>, tanggal hari ini dengan format bebas, sampai nomor urut otomatis — semuanya terisi sendiri setiap kali template dipakai.</p>
+            <h3 data-i18n="feat.vars.title">Automatic variables</h3>
+            <p data-i18n-html="feat.vars.body"><code>{{nama}}</code>, today's date in any format, even an auto-incrementing number — all filled in by themselves every time a template is used.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></div>
-            <h3>Template include</h3>
-            <p>Pakai template di dalam template lain dengan <code>{{include:Nama}}</code> — sampai 10 tingkat, siklus terdeteksi otomatis. Variabel dan gambar dari template yang di-include ikut terisi.</p>
+            <h3 data-i18n="feat.include.title">Template include</h3>
+            <p data-i18n-html="feat.include.body">Use a template inside another template with <code>{{include:Name}}</code> — up to 10 levels, cycles detected automatically. Variables and images from the included template are filled too.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg></div>
-            <h3>Arsip, cari, &amp; ekspor</h3>
-            <p>Arsipkan template lama, cari dalam sekejap, dan ekspor-impor cadangan JSON tanpa kehilangan gambar, arsip, atau hitungan pemakaian.</p>
+            <h3 data-i18n="feat.archive.title">Archive, search, &amp; export</h3>
+            <p data-i18n="feat.archive.body">Archive old templates, find anything in seconds, and export-import JSON backups without losing images, archives, or usage counts.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg></div>
-            <h3>Susun sesukamu</h3>
-            <p>Seret kartu template untuk mengurutkannya sendiri — di tab All maupun per kategori — dan beri warna pada tiap kategori supaya gampang dibedakan. Tab kategorinya pun bisa diseret untuk diubah urutannya, atau disembunyikan bila sedang tidak dipakai.</p>
+            <h3 data-i18n="feat.order.title">Arrange it your way</h3>
+            <p data-i18n="feat.order.body">Drag template cards to order them yourself — in the All tab or per category — and give each category a color so it's easy to tell apart. Category tabs can be dragged to reorder too, or hidden when not in use.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
-            <h3>Tema tampilan</h3>
-            <p>Tujuh tema tampilan — termasuk Liquid Glass dengan latar aurora dan intensitas kaca yang bisa diatur. Warna aksen mengikuti tema, atau pilih sendiri sesukamu.</p>
+            <h3 data-i18n="feat.themes.title">Display themes</h3>
+            <p data-i18n="feat.themes.body">Seven display themes — including Liquid Glass with an aurora background and adjustable glass intensity. Accent colors follow the theme, or pick your own.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div>
-            <h3>Yang baru di setiap versi</h3>
-            <p>Setiap update, SematIn menampilkan apa saja yang baru — dan riwayat lengkap setiap versi bisa dilihat kapan saja dari tab About.</p>
-            <p class="bento-tag">Baru di v2.1.0</p>
+            <h3 data-i18n="feat.changelog.title">What's new in every version</h3>
+            <p data-i18n="feat.changelog.body">Every update, SematIn shows what's new — and the full history of every version is always available from the About tab.</p>
+            <p class="bento-tag" data-i18n="feat.changelog.tag">New in v2.1.0</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg></div>
-            <h3>Editor lengkap</h3>
-            <p>Tulis template dengan tebal, miring, garis bawah, daftar, tabel, garis pemisah, dan perataan — plus warna teks dan highlight. Tabel bisa dinavigasi dengan keyboard: panah pindah sel, Shift+panah atau Shift+klik memilih beberapa sel.</p>
+            <h3 data-i18n="feat.editor.title">Full editor</h3>
+            <p data-i18n="feat.editor.body">Write templates with bold, italic, underline, lists, tables, dividers, and alignment — plus text color and highlight. Tables support keyboard navigation: arrows move between cells, Shift+arrow or Shift+click selects a range.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14h6"/><path d="M12 17v-6"/></svg></div>
-            <h3>Tambah dari seleksi</h3>
-            <p>Blok teks di halaman web mana pun, klik kanan, pilih Add to SematIn — formatnya ikut tersimpan. Draf editor tetap ada kalau popup tertutup.</p>
+            <h3 data-i18n="feat.selection.title">Add from selection</h3>
+            <p data-i18n="feat.selection.body">Select text on any web page, right-click, choose Add to SematIn — formatting comes along. The editor draft stays even if the popup closes.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
-            <h3>Isi di mana saja</h3>
-            <p>Template terisi ke WhatsApp, Threads, Facebook, Instagram, LinkedIn, Gmail, dan Google Docs — formatnya menyesuaikan tiap editor.</p>
+            <h3 data-i18n="feat.everywhere.title">Fill anywhere</h3>
+            <p data-i18n="feat.everywhere.body">Templates fill into WhatsApp, Threads, Facebook, Instagram, LinkedIn, Gmail, and Google Docs — formatting adapts to each editor.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg></div>
-            <h3>Isi massal dari Excel</h3>
-            <p>Impor data .xlsx/.xls ke template — tiap baris mengisi variabel berikutnya, lengkap dengan progres per file dan tanggal yang terformat rapi.</p>
+            <h3 data-i18n="feat.excel.title">Bulk fill from Excel</h3>
+            <p data-i18n="feat.excel.body">Import .xlsx/.xls data into a template — each row fills the next variables, with per-file progress and neatly formatted dates.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 12a9 3 0 0 0 5 2.69"/><path d="M21 9.3V5"/><path d="M3 5v14a9 3 0 0 0 6.47 2.88"/><path d="M12 12v4h4"/><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"/></svg></div>
-            <h3>Backup &amp; pulihkan</h3>
-            <p>Ekspor-impor template sebagai JSON, cadangan otomatis terjadwal setiap hari, minggu, atau bulan, dan pulihkan dari backup terakhir. Template yang dihapus masuk Trash dulu selama 30 hari.</p>
+            <h3 data-i18n="feat.backup.title">Backup &amp; restore</h3>
+            <p data-i18n="feat.backup.body">Export-import templates as JSON, scheduled automatic backups every day, week, or month, and restore from the latest backup. Deleted templates go to Trash first for 30 days.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal">
             <div class="bento-visual" aria-hidden="true"><svg class="bento-icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></svg></div>
-            <h3>Tampilan sesuai selera</h3>
-            <p>Mode gelap atau terang — bisa mengikuti sistem — buka sebagai popup atau di sidebar, dan pilih warna aksen sesukamu: logo header ikut berubah warna. Pengaturan kini bertab, rapi, dan gampang dicari. Ada juga mode daftar ringkas supaya lebih banyak template muat di layar.</p>
+            <h3 data-i18n="feat.display.title">Looks the way you like</h3>
+            <p data-i18n="feat.display.body">Dark or light mode — can follow the system — open as a popup or in the sidebar, and pick any accent color: the header logo changes color with it. Settings are now tabbed, tidy, and easy to find. There's also a compact list mode so more templates fit on screen.</p>
           </article>
 
           <div class="more-features reveal">
-            <h3>Dan masih banyak lagi</h3>
+            <h3 data-i18n="more.title">And much more</h3>
             <ul class="more-features-list">
-              <li>Favorit &amp; duplikat</li>
-              <li>Preview template</li>
-              <li>Hitungan kata</li>
-              <li>Riwayat versi</li>
-              <li>Cek update</li>
-              <li>Autocomplete variabel</li>
-              <li>Pengingat variabel kosong</li>
-              <li>Kategori</li>
-              <li class="more-features-more">+ banyak lagi</li>
+              <li data-i18n="more.1">Favorites &amp; duplicates</li>
+              <li data-i18n="more.2">Template preview</li>
+              <li data-i18n="more.3">Word count</li>
+              <li data-i18n="more.4">Version history</li>
+              <li data-i18n="more.5">Check for updates</li>
+              <li data-i18n="more.6">Variable autocomplete</li>
+              <li data-i18n="more.7">Empty variable reminders</li>
+              <li data-i18n="more.8">Categories</li>
+              <li class="more-features-more" data-i18n="more.9">+ much more</li>
             </ul>
           </div>
         </div>
@@ -269,24 +274,24 @@
     <section class="steps" id="cara-kerja">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-kicker">Cara kerja</p>
-          <h2>Tiga langkah, selesai</h2>
+          <p class="section-kicker" data-i18n="steps.kicker">How it works</p>
+          <h2 data-i18n="steps.title">Three steps, done</h2>
         </div>
         <ol class="steps-grid">
           <li class="step reveal">
             <span class="step-num" aria-hidden="true">1</span>
-            <h3>Simpan sekali</h3>
-            <p>Tulis template di popup SematIn, tambahkan variabel seperti <code>{{nama}}</code>, dan sisipkan gambar kalau perlu.</p>
+            <h3 data-i18n="step1.title">Save once</h3>
+            <p data-i18n-html="step1.body">Write a template in the SematIn popup, add variables like <code>{{nama}}</code>, and insert images if needed.</p>
           </li>
           <li class="step reveal">
             <span class="step-num" aria-hidden="true">2</span>
-            <h3>Pilih template</h3>
-            <p>Buka popup dan tekan “Gunakan”, atau klik-kanan di kolom teks dan pilih dari menu SematIn.</p>
+            <h3 data-i18n="step2.title">Pick a template</h3>
+            <p data-i18n="step2.body">Open the popup and press “Use”, or right-click in a text field and pick from the SematIn menu.</p>
           </li>
           <li class="step reveal">
             <span class="step-num" aria-hidden="true">3</span>
-            <h3>Terisi otomatis</h3>
-            <p>Teks dan gambar menempel di kolom tujuan — WhatsApp, Threads, Facebook, atau situs apa pun. Variabel sudah terisi.</p>
+            <h3 data-i18n="step3.title">Filled automatically</h3>
+            <p data-i18n="step3.body">Text and images paste into the target field — WhatsApp, Threads, Facebook, or any site. Variables are already filled.</p>
           </li>
         </ol>
       </div>
@@ -296,9 +301,9 @@
     <section class="platforms">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-kicker">Kompatibilitas</p>
-          <h2>Bekerja di mana kamu mengetik</h2>
-          <p class="section-sub">Satu ekstensi untuk semua kolom teks yang kamu pakai setiap hari.</p>
+          <p class="section-kicker" data-i18n="plat.kicker">Compatibility</p>
+          <h2 data-i18n="plat.title">Works wherever you type</h2>
+          <p class="section-sub" data-i18n="plat.sub">One extension for every text field you use daily.</p>
         </div>
         <ul class="platform-list reveal">
           <li>WhatsApp</li>
@@ -311,7 +316,7 @@
           <li>Chrome</li>
           <li>Microsoft Edge</li>
         </ul>
-        <p class="platform-note reveal">Berjalan di Chrome dan Microsoft Edge (Chromium, Manifest V3).</p>
+        <p class="platform-note reveal" data-i18n="plat.note">Runs on Chrome and Microsoft Edge (Chromium, Manifest V3).</p>
       </div>
     </section>
 
@@ -319,33 +324,33 @@
     <section class="faq" id="faq">
       <div class="container faq-inner">
         <div class="section-head reveal">
-          <p class="section-kicker">FAQ</p>
-          <h2>Yang sering ditanyakan</h2>
+          <p class="section-kicker" data-i18n="faq.kicker">FAQ</p>
+          <h2 data-i18n="faq.title">Frequently asked questions</h2>
         </div>
         <div class="faq-list reveal">
           <details>
-            <summary>Apakah SematIn gratis?</summary>
-            <p>Ya, gratis. Tidak ada akun, tidak ada langganan, dan tidak ada batas jumlah template. Unduh dari GitHub Releases dan langsung pakai.</p>
+            <summary data-i18n="faq.q1">Is SematIn free?</summary>
+            <p data-i18n="faq.a1">Yes, it's free. No account, no subscription, and no limit on the number of templates. Install it from your browser's extension store and start using it right away.</p>
           </details>
           <details>
-            <summary>Bagaimana cara memasangnya?</summary>
-            <p>Unduh file zip dari <a href="https://github.com/aidilaryanto/SematIn-Releases/releases/latest" target="_blank" rel="noopener">SematIn-Releases</a>, ekstrak, lalu buka <code>chrome://extensions</code>, aktifkan Developer mode, dan pilih “Load unpacked” ke folder hasil ekstrak.</p>
+            <summary data-i18n="faq.q2">How do I install it?</summary>
+            <p data-i18n-html="faq.a2">Install it from the <a href="https://chromewebstore.google.com/detail/sematin/pgfnmflipfpjnklkinbfegdafeipcloc" target="_blank" rel="noopener">Chrome Web Store</a> (or <a href="https://addons.mozilla.org/en-US/firefox/addon/sematin/" target="_blank" rel="noopener">Firefox Add-ons</a> / <a href="https://microsoftedge.microsoft.com/addons/detail/cmhpdpdamkmaifjdohneppbbhihinfpp" target="_blank" rel="noopener">Edge Add-ons</a>), click “Add to Chrome”, and SematIn is ready — no Developer mode needed.</p>
           </details>
           <details>
-            <summary>Apakah data saya aman?</summary>
-            <p>Template tersimpan lokal di browser (chrome.storage.local) dan tidak dikirim ke mana-mana. Gambar hanya diunggah ke Catbox saat kamu menyisipkannya, dan tautannya tersimpan bersama template.</p>
+            <summary data-i18n="faq.q3">Is my data safe?</summary>
+            <p data-i18n="faq.a3">Templates are stored locally in the browser (chrome.storage.local) and are not sent anywhere. Images are only uploaded to Catbox when you insert them, and the link is saved with the template.</p>
           </details>
           <details>
-            <summary>Apakah bisa di Microsoft Edge?</summary>
-            <p>Ya. Edge berbasis Chromium dan mendukung ekstensi Manifest V3 yang sama dengan Chrome, jadi SematIn bisa dipasang dengan cara yang sama (Load unpacked dari <code>edge://extensions</code>).</p>
+            <summary data-i18n="faq.q4">Does it work on Microsoft Edge?</summary>
+            <p data-i18n-html="faq.a4">Yes. SematIn is available on <a href="https://microsoftedge.microsoft.com/addons/detail/cmhpdpdamkmaifjdohneppbbhihinfpp" target="_blank" rel="noopener">Edge Add-ons</a> — install it straight from the store, no Load unpacked needed.</p>
           </details>
           <details>
-            <summary>Apakah bisa dipakai di HP?</summary>
-            <p>Belum. SematIn adalah ekstensi Chrome desktop, jadi dipakai di Chrome atau Edge di komputer.</p>
+            <summary data-i18n="faq.q5">Can I use it on my phone?</summary>
+            <p data-i18n="faq.a5">Not yet. SematIn is a desktop Chrome extension, so it runs in Chrome or Edge on a computer.</p>
           </details>
           <details>
-            <summary>Di mana saya bisa minta fitur atau lapor bug?</summary>
-            <p>Melalui Issues di repositori GitHub <a href="https://github.com/aidilaryanto/SematIn" target="_blank" rel="noopener">aidilaryanto/SematIn</a>.</p>
+            <summary data-i18n="faq.q6">Where can I request a feature or report a bug?</summary>
+            <p data-i18n-html="faq.a6">Through Issues in the GitHub repository <a href="https://github.com/aidilaryanto/SematIn" target="_blank" rel="noopener">aidilaryanto/SematIn</a>.</p>
           </details>
         </div>
       </div>
@@ -355,10 +360,11 @@
     <section class="final-cta">
       <div class="container">
         <div class="final-cta-card reveal">
-          <h2>Berhenti mengetik hal yang sama.</h2>
-          <p>Simpan sekali, pakai berkali-kali — mulai dari template pertamamu hari ini.</p>
-          <a class="btn btn-primary btn-shimmer btn-lg" href="https://github.com/aidilaryanto/SematIn-Releases/releases/latest" target="_blank" rel="noopener">Pasang SematIn — Gratis</a>
-          <p class="final-cta-note">v2.1.1 • Chrome &amp; Edge • Tanpa akun</p>
+          <h2 data-i18n="cta.title">Stop typing the same thing.</h2>
+          <p data-i18n="cta.sub">Save once, use many times — start with your first template today.</p>
+          <a class="btn btn-primary btn-shimmer btn-lg" href="https://chromewebstore.google.com/detail/sematin/pgfnmflipfpjnklkinbfegdafeipcloc" target="_blank" rel="noopener" data-i18n="cta.button">Install SematIn — Free</a>
+          <p class="final-cta-stores" data-i18n-html="cta.stores">Also available on <a href="https://addons.mozilla.org/en-US/firefox/addon/sematin/" target="_blank" rel="noopener">Firefox</a> and <a href="https://microsoftedge.microsoft.com/addons/detail/cmhpdpdamkmaifjdohneppbbhihinfpp" target="_blank" rel="noopener">Edge</a></p>
+          <p class="final-cta-note" data-i18n="cta.note">v2.1.1 • Chrome, Firefox &amp; Edge • No account</p>
         </div>
       </div>
     </section>
@@ -368,16 +374,16 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <span class="brand-name">SematIn</span>
-        <p>Simpan sekali, gunakan berkali-kali.</p>
+        <p data-i18n="footer.tagline">Save once, use many times.</p>
       </div>
-      <nav class="footer-nav" aria-label="Tautan footer">
+      <nav class="footer-nav" aria-label="Footer links" data-i18n-aria="footer.nav.aria">
         <a href="https://github.com/aidilaryanto/SematIn" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/aidilaryanto/SematIn-Releases/releases/latest" target="_blank" rel="noopener">Unduh</a>
-        <a href="https://github.com/aidilaryanto/SematIn/issues" target="_blank" rel="noopener">Lapor Bug</a>
+        <a href="https://chromewebstore.google.com/detail/sematin/pgfnmflipfpjnklkinbfegdafeipcloc" target="_blank" rel="noopener" data-i18n="footer.download">Download</a>
+        <a href="https://github.com/aidilaryanto/SematIn/issues" target="_blank" rel="noopener" data-i18n="footer.report">Report a bug</a>
         <a href="#faq">FAQ</a>
         <a href="privacy.html">Privacy</a>
       </nav>
-      <p class="footer-copy">© 2026 SematIn. Dibuat untuk yang sering mengetik hal yang sama.</p>
+      <p class="footer-copy" data-i18n="footer.copy">© 2026 SematIn. Made for people who keep typing the same thing.</p>
     </div>
   </footer>
 
