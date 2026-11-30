@@ -1796,6 +1796,16 @@ body.dark-theme .changelog-list {
   margin-left: auto;
 }
 
+#btn-close-changelog {
+  margin-left: auto;
+}
+
+#btn-close-category-manage,
+#btn-close-backup,
+#btn-close-library {
+  margin-left: auto;
+}
+
 .whats-new-body {
   background: var(--bg-card);
   border: 1px solid var(--border-soft);
@@ -2038,6 +2048,11 @@ body.no-animations .footer-trakteer-btn svg {
 
 body.no-animations .footer-trakteer-btn:hover svg {
   animation-duration: 0.8s !important;
+}
+
+/* When animations are off, the form drops its shadow so it paints as a plain opaque box. */
+html:not(.sidebar-view) body.no-animations #view-form {
+  box-shadow: none;
 }
 
 .settings-toggle:hover {
