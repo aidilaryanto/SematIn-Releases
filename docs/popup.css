@@ -5641,6 +5641,44 @@ body {
   box-shadow: 0 14px 32px rgba(24, 24, 48, 0.16);
 }
 
+.emoji-picker-popover {
+  position: absolute;
+  top: 34px;
+  right: 0;
+  left: auto;
+  z-index: 75;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  width: 264px;
+  max-height: 220px;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: 0 14px 32px rgba(24, 24, 48, 0.16);
+}
+
+.emoji-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.emoji-option:hover {
+  background: var(--bg-subtle);
+}
+
 .font-option,
 .line-height-item {
   width: 100%;
