@@ -3591,7 +3591,8 @@ body[data-style="glass"] .input-modern:focus {
   padding: 10px 12px;
   overflow-y: auto;
   outline: none;
-  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9pt;
   line-height: 1.5;
   color: var(--text-main);
   border-radius: 0 0 var(--radius) var(--radius);
@@ -3649,7 +3650,7 @@ html.sidebar-view .editor-expand-btn {
 }
 
 .rich-editor.editor-empty {
-  font-size: var(--editor-font-size, 13px);
+  font-size: var(--editor-font-size, 9pt);
 }
 
 .rich-editor ul,
@@ -5688,6 +5689,29 @@ body {
   outline: none;
   cursor: pointer;
   transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.paragraph-style-option[data-block-tag="h1"] {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.paragraph-style-option[data-block-tag="h2"] {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.paragraph-style-option[data-block-tag="h3"] {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.paragraph-style-option[data-block-tag="blockquote"] {
+  font-style: italic;
+}
+
+.paragraph-style-option[data-block-tag="pre"] {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 .paragraph-style-option:hover {
