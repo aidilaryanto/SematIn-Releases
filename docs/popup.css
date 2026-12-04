@@ -324,6 +324,7 @@ body[data-style="glass"] .table-select-menu,
 body[data-style="glass"] .font-menu,
 body[data-style="glass"] .insert-image-menu,
 body[data-style="glass"] .paragraph-style-menu,
+body[data-style="glass"] .emoji-picker-popover,
 body[data-style="glass"] .horizontal-line-menu,
 body[data-style="glass"] .attachment-badge-popup,
 body[data-style="glass"] .var-autocomplete {
@@ -2045,7 +2046,7 @@ body.dark-theme:not([data-style]) .changelog-section-fixes {
 
 .accent-color-popover {
   right: 0;
-  bottom: calc(100% + 8px);
+  top: calc(100% + 8px);
 }
 
 .category-manage-card {
@@ -3591,7 +3592,7 @@ body[data-style="glass"] .input-modern:focus {
   padding: 10px 12px;
   overflow-y: auto;
   outline: none;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--editor-font-family, Arial, Helvetica, sans-serif);
   font-size: 9pt;
   line-height: 1.5;
   color: var(--text-main);
@@ -3938,6 +3939,10 @@ body:not(.no-animations) .modal-backdrop.modal-closing .image-lightbox {
 .backup-url-row input:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+body[data-style="glass"] .backup-url-row input {
+  border-color: var(--border-soft);
 }
 
 .backup-url-row .btn {
